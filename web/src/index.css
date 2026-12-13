@@ -1,0 +1,93 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* theme lives here. want a different vibe? change the colors below and you're done.
+   --accent is the teal-ish color used on buttons, chips and highlights */
+:root {
+  --bg: #0e0f0f;
+  --surface: #151717;
+  --surface-2: #1a1d1d;
+  --surface-3: #1f2222;
+  --border: #242828;
+  --border-light: #2e3333;
+  --accent: #5f9ea0;
+  --accent-bright: #7bbcbe;
+  --accent-dim: rgba(95, 158, 160, 0.1);
+  --accent-hover: #6eb0b2;
+  --text: #e8eaea;
+  --text-muted: #8a9494;
+  --text-dim: #4e5858;
+  --error: #c0706a;
+  --error-dim: rgba(192, 112, 106, 0.1);
+  --success: #6aab8e;
+  --success-dim: rgba(106, 171, 142, 0.1);
+  /* fonts: if you removed the google fonts link in index.html these fall back to system ones */
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Mono', monospace;
+  /* corner roundness, bump these up for a softer look */
+  --radius: 8px;
+  --radius-sm: 5px;
+  --radius-lg: 12px;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+button {
+  font-family: var(--font-sans);
+  cursor: pointer;
+  border: none;
+  outline: none;
+}
+
+input, select, textarea {
+  font-family: var(--font-sans);
+  outline: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* slim scrollbar (chromium / safari only) */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-light); border-radius: 3px; }
+
+/* animations, used all over App.css */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+  animation: fadeIn 0.3s ease forwards;
+}
