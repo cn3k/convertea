@@ -4,6 +4,9 @@ a small, self-hostable file converter. drop a file in, pick a format, get a conv
 
 the backend is a single Go binary (standard library only) that drives `ffmpeg`. the frontend is a React + TypeScript app that gets embedded into that binary, so the whole thing ships as one file or one Docker container.
 
+## Preview
+![preview](preview/preview.png)
+
 ## Features
 
 - video, audio and image conversion (see [supported formats](#supported-formats))
